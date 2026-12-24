@@ -6,14 +6,6 @@
 #: individual font faces and even specify special fonts for particular
 #: characters.
 
-#font_family      CodeNewRoman Nerd Font Mono
-# font_family      Fira Code
-# bold_font        Fira Code Medium
-# italic_font      auto
-# bold_italic_font auto
-font_family JetBrainsMono NF Regular
-bold_font JetBrainsMono NF Bold
-
 #: You can specify different fonts for the bold/italic/bold-italic
 #: variants. To get a full list of supported fonts use the `kitty
 #: list-fonts` command. By default they are derived automatically, by
@@ -26,7 +18,7 @@ bold_font JetBrainsMono NF Bold
 #:     italic_font      Operator Mono Book Italic
 #:     bold_italic_font Operator Mono Medium Italic
 
-font_size 13.0
+font_size 12.0
 
 #: Font size (in pts)
 
@@ -311,6 +303,7 @@ scrollback_pager_history_size 512
 #: instead. Map a shortcut with the paste_from_buffer action to paste
 #: from this private buffer. For example::
 
+paste_actions quote-urls-at-prompt,confirm-if-large
 #:     map cmd+shift+v paste_from_buffer a1
 
 #: Note that copying to the clipboard is a security risk, as all
@@ -591,7 +584,7 @@ enabled_layouts splits:split_axis=vertical, grid
 #: Fade the text in inactive windows by the specified amount (a number
 #: between zero and one, with zero being fully faded).
 
-# hide_window_decorations no
+hide_window_decorations yes
 
 #: Hide the window decorations (title-bar and window borders) with
 #: yes. On macOS, titlebar-only can be used to only hide the titlebar.
@@ -740,7 +733,7 @@ tab_title_template "{index}: {title}"
 
 #: The foreground and background colors
 
-background_opacity 0.9
+background_opacity 0.95
 
 #: The opacity of the background. A number between 0 and 1, where 1 is
 #: opaque and 0 is fully transparent.  This will only work if
@@ -957,7 +950,7 @@ allow_remote_control yes
 #: in the path are expanded. Changing this option by reloading the
 #: config is not supported.
 
-# clipboard_control write-clipboard write-primary
+clipboard_control write-clipboard write-primary read-clipboard read-primary
 
 #: Allow programs running in kitty to read and write from the
 #: clipboard. You can control exactly which actions are allowed. The
@@ -1222,8 +1215,10 @@ map kitty_mod+enter new_window
 #: You can open a new window with the current working directory set to
 #: the working directory of the current window using::
 
-map ctrl+\    launch --location=vsplit #--cwd=current 
-map ctrl+minus launch --location=hsplit #--cwd=current
+map ctrl+\    launch --location=vsplit 
+#--cwd=current 
+map ctrl+minus launch --location=hsplit 
+#--cwd=current
 allow_cloning yes
 
 #: You can open a new window that is allowed to control kitty via the
@@ -1472,8 +1467,15 @@ map kitty_mod+0 change_font_size all 0
 
 #: }}}
 
-
 # BEGIN_KITTY_THEME
-# Liquid Carbon
+# Adwaita dark
 include current-theme.conf
 # END_KITTY_THEME
+
+
+# BEGIN_KITTY_FONTS
+font_family      family="Iosevka Nerd Font"
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+# END_KITTY_FONTS
