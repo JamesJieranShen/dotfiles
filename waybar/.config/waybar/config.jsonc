@@ -8,46 +8,47 @@
   // Choose the order of the modules
   "modules-left": [
     "hyprland/workspaces",
-    "hyprland/mode",
-    "hyprland/scratchpad"
+    "hyprland/submap"
   ],
   "modules-center": [
     // "hyprland/window"
-    "clock"
+    "clock",
+    "custom/media"
   ],
   "modules-right": [
     "tray",
-    "idle_inhibitor",
-    "pulseaudio",
     "network",
+    "idle_inhibitor",
+    "custom/pipeseperator",
+    "pulseaudio",
+    "custom/pipeseperator",
     "power-profiles-daemon",
     "cpu",
+    "custom/pipeseperator",
     "memory",
+    "custom/pipeseperator",
     "temperature",
+    "custom/pipeseperator",
     "backlight",
     "hyprland/language",
+    "custom/pipeseperator",
     "battery",
-    "custom/notification",
-    "custom/power"
+    "custom/notification"
+    // "custom/power"
     // "clock",
   ],
-  // Modules configuration
-  // "sway/workspaces": {
-  //     "disable-scroll": true,
-  //     "all-outputs": true,
-  //     "warp-on-scroll": false,
-  //     "format": "{name}: {icon}",
-  //     "format-icons": {
-  //         "1": "",
-  //         "2": "",
-  //         "3": "",
-  //         "4": "",
-  //         "5": "",
-  //         "urgent": "",
-  //         "focused": "",
-  //         "default": ""
-  //     }
-  // },
+  "hyprland/workspaces": {
+    "show-special": true,
+    "format": "{icon}",
+    "format-icons": {
+      "special:CHAT": "󰆂",
+      "special:MUSIC": "󰽴"
+    }
+  },
+
+  "custom/pipeseperator": {
+    "format": "|"
+  },
   "keyboard-state": {
     "numlock": true,
     "capslock": true,
@@ -97,7 +98,7 @@
     "tooltip-format-disconnected": "MPD (disconnected)"
   },
   "idle_inhibitor": {
-    "format": "{icon}",
+    "format": "{icon} ",
     "format-icons": {
       "activated": "",
       "deactivated": ""
@@ -114,11 +115,11 @@
     "format-alt": "{:%Y-%m-%d %H:%M:%S}"
   },
   "cpu": {
-    "format": "{usage}% ",
+    "format": "{usage}%  ",
     "tooltip": false
   },
   "memory": {
-    "format": "{}% "
+    "format": "{}%  "
   },
   "temperature": {
     // "thermal-zone": 2,
@@ -189,8 +190,8 @@
     "format-alt": "{ifname}: {ipaddr}/{cidr}"
   },
   "pulseaudio": {
-    // "scroll-step": 1, // %, can be a float
-    "format": "{volume}% {icon} {format_source}",
+    "scroll-step": 1, // %, can be a float
+    "format": "{volume}% {icon}  {format_source}",
     "format-bluetooth": "{volume}% {icon} {format_source}",
     "format-bluetooth-muted": " {icon} {format_source}",
     "format-muted": " {format_source}",
@@ -209,16 +210,21 @@
         ""
       ]
     },
-    "on-click": "pavucontrol"
+    "on-click": "kitty wiremix"
   },
   "custom/media": {
-    "format": "{icon} {}",
+    "format": "{icon} {text}",
     "return-type": "json",
     "max-length": 40,
     "format-icons": {
       "spotify": "",
       "default": "🎜"
     },
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl stop",
+    "smooth-scrolling-threshold": 2, // 10, // This value was tested using a trackpad, it should be lowered if using a mouse.
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous",
     "escape": true,
     "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
     // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
@@ -226,19 +232,20 @@
   "custom/power": {
     "format": "⏻ ",
     "tooltip": false,
-    "menu": "on-click",
-    "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
-    "menu-actions": {
-      "shutdown": "shutdown",
-      "reboot": "reboot",
-      "suspend": "systemctl suspend",
-      "hibernate": "systemctl hibernate",
-      "logout": "loginctl terminate-user $USER"
-    }
+    "on-click": "wlogout"
+    // "menu": "on-click",
+    // "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+    // "menu-actions": {
+    //   "shutdown": "shutdown",
+    //   "reboot": "reboot",
+    //   "suspend": "systemctl suspend",
+    //   "hibernate": "systemctl hibernate",
+    //   "logout": "loginctl terminate-user $USER"
+    // }
   },
   "custom/notification": {
     "tooltip": false,
-    "format": "{icon}",
+    "format": "{icon} ",
     "format-icons": {
       "notification": "<span foreground='red'><sup></sup></span>",
       "none": "",
